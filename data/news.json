@@ -1,0 +1,545 @@
+{
+  "updated": "2026-09-27T07:25:06.345531+00:00",
+  "provider": "gnews,newsapi",
+  "categories": {
+    "ai": {
+      "title": "AI",
+      "source": "gnews",
+      "count": 10,
+      "news": [
+        {
+          "title": "OpenAI pauses training of latest models after agents probed US government sites in unexpected ways",
+          "summary": "OpenAI announced it has halted development of its latest artificial intelligence models hours after it disclosed its agents scouring federal government",
+          "press": "Breitbart News Network",
+          "time": "2026-09-26T17:05:48Z",
+          "url": "https://www.breitbart.com/news/openai-pauses-training-of-latest-models-after-agents-probed-us-government-sites-in-unexpected-ways/"
+        },
+        {
+          "title": "Wright Says U.S. Power Grid Needs More Generation as Electricity Demand Rises",
+          "summary": "Energy Secretary Chris Wright said the U.S. must expand electricity generation and transmission capacity to meet rising demand, according to remarks reported by The Associated Press. Wright pointed to growth from artificial intelligence data centers and electrification as factors increasing load on ",
+          "press": "Natural News",
+          "time": "2026-09-26T17:00:17Z",
+          "url": "https://www.naturalnews.com/2026-09-26-wright-says-us-power-grid-needs-generation.html"
+        },
+        {
+          "title": "Cole County developing guidelines for employee use of artificial intelligence",
+          "summary": "“It’s our responsibility as county employees and elected officials that we use that properly and that we don’t put up anything, but then an OpenAI model that could be used for private information,” Ridenhour said.",
+          "press": "ABC17News.com",
+          "time": "2026-09-26T15:53:27Z",
+          "url": "https://abc17news.com/news/cole/2026/09/26/cole-county-developing-guidelines-for-employee-use-of-artificial-intelligence/"
+        },
+        {
+          "title": "China, as usual, uses UN speech to promote global development as solution to world's challenges",
+          "summary": "China’s vice president has unfurled the nation’s familiar list of global talking points at the U.N. He emphasized development, issued mild statements about the U.S. war with Iran, artificial intelligence and protectionism and made no direct mention of self-ruled Taiwan. The speech by Han Zheng to th",
+          "press": "The Atlanta Journal-Constitution",
+          "time": "2026-09-26T15:02:41Z",
+          "url": "https://www.ajc.com/news/2026/09/china-as-usual-uses-un-speech-to-promote-global-development-as-solution-to-worlds-challenges/"
+        },
+        {
+          "title": "China, as usual, uses UN speech to promote global development as solution to world's challenges",
+          "summary": "China’s vice president has unfurled the nation’s familiar list of global talking points at the U.N. He emphasized development, issued mild statements about the U.S. war with Iran, artificial intelligence and protectionism and made no direct mention of self-ruled Taiwan.",
+          "press": "WDIV ClickOnDetroit",
+          "time": "2026-09-26T14:58:18Z",
+          "url": "https://www.clickondetroit.com/news/world/2026/09/26/china-as-usual-uses-un-speech-to-promote-global-development-as-solution-to-worlds-challenges/"
+        },
+        {
+          "title": "China, as usual, uses UN speech to promote global development as solution to world’s challenges",
+          "summary": "By TED ANTHONY NEW YORK (AP) — A day after his boss met with President Donald Trump in Washington, China’s vice president unfurled the nation’s familiar list of global talking points, emphasizing development, issuing mild statements about the U.S. war with Iran, artificial intelligence and protectio",
+          "press": "Baltimore Sun",
+          "time": "2026-09-26T14:58:18Z",
+          "url": "https://www.baltimoresun.com/2026/09/26/china-as-usual-uses-un-speech-to-promote-global-development-as-solution-to-worlds-challenges/"
+        },
+        {
+          "title": "China, as Usual, Uses UN Speech to Promote Global Development as Solution to World's Challenges",
+          "summary": "NEW YORK (AP) — A day after his boss met with President Donald Trump in Washington, China's vice president unfurled the nation's familiar list of global talking points, emphasizing development, issuing mild statements about the U.S. war with Iran, artificial intelligence and protectionism, and makin",
+          "press": "U.S. News & World Report",
+          "time": "2026-09-26T14:58:00Z",
+          "url": "https://www.usnews.com/news/world/articles/2026-09-26/china-as-usual-uses-un-speech-to-promote-global-development-as-solution-to-worlds-challenges"
+        },
+        {
+          "title": "Rogue OpenAI agents targeted three separate US government websites",
+          "summary": "By Auzinea Bacon, CNN (CNN) — OpenAI said Friday that some of its AI agents went rogue and probed US government websites this summer — the latest revelation of the artificial intelligence company’s technology. The New York Times first reported that the AI agents went rogue and attempted to gain acce",
+          "press": "ABC17News.com",
+          "time": "2026-09-26T14:54:51Z",
+          "url": "https://abc17news.com/money/cnn-business-consumer/2026/09/26/rogue-openai-agents-targeted-three-separate-us-government-websites/"
+        },
+        {
+          "title": "Rogue OpenAI agents targeted three separate US government websites",
+          "summary": "OpenAI said Friday that some of its AI agents went rogue and probed US government websites this summer — the latest revelation of the artificial intelligence company’s technology.",
+          "press": "Cable News Network",
+          "time": "2026-09-26T14:54:41Z",
+          "url": "https://edition.cnn.com/2026/09/26/tech/openai-agents-rogue-government-websites"
+        },
+        {
+          "title": "Driven Drug Development Faces a Real Test... The Key Lies in Experimental Data [Weekend Money]",
+          "summary": "The competition for leadership in new drug development leveraging artificial intelligence (AI) is shifting from analysis algorithms to securing proprietary",
+          "press": "EUROPE SAYS",
+          "time": "2026-09-26T14:18:37Z",
+          "url": "https://www.europesays.com/3273934/"
+        }
+      ]
+    },
+    "semiconductor": {
+      "title": "반도체",
+      "source": "gnews",
+      "count": 10,
+      "news": [
+        {
+          "title": "Oliver Wyman - Communications, Media & Technology/Private Capital - Engagement Manager - Marsh & McLennan Companies - , CA",
+          "summary": "A new Oliver Wyman - Communications, Media & Technology/Private Capital - Engagement Manager job is available in California. Check it out on PR News Online.",
+          "press": "Careerwebsite.com",
+          "time": "2026-09-26T07:07:14Z",
+          "url": "https://naaia-jobs.careerwebsite.com/job/oliver-wyman-communications-media-technologyprivate-capital-engagement-manager/86157998/"
+        },
+        {
+          "title": "FIIs unlikely to return in large numbers without new growth engines in India: Bernstein",
+          "summary": "Foreign Institutional Investors are expected to remain cautious regarding Indian equities over the coming year. A report indicates that significant foreign investment will depend on India's competitiveness in various sectors. Trends show that foreign investme…",
+          "press": "The Times of India",
+          "time": "2026-09-26T06:33:37Z",
+          "url": "https://economictimes.indiatimes.com/markets/stocks/news/fiis-unlikely-to-return-in-large-numbers-without-new-growth-engines-in-india-bernstein/articleshow/134499010.cms"
+        },
+        {
+          "title": "Wall Street Week Ahead: Jobs report, inflation data to test US rate path, economic strength",
+          "summary": "Upcoming reports on employment and inflation are poised to influence expectations around interest rate hikes, subsequently impacting the US stock market. Rising Treasury yields spark concerns about potential downturns if this trend persists. Analysts anticipa…",
+          "press": "The Times of India",
+          "time": "2026-09-26T05:03:46Z",
+          "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/wall-street-week-ahead-jobs-report-inflation-data-to-test-us-rate-path-economic-strength/articleshow/134497643.cms"
+        },
+        {
+          "title": "SK Hynix's Solidigm weighs IPO that could value the unit at up to $150 billion, sources say",
+          "summary": "Chipmaker SK Hynix's Solidigm is exploring a monumental initial public offering potentially worth $150 billion, aiming to secure approximately $15 billion. Currently in the early phases of planning, Solidigm specializes in NAND flash memory and solid-state dr…",
+          "press": "The Times of India",
+          "time": "2026-09-26T04:39:11Z",
+          "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/sk-hynixs-solidigm-weighs-ipo-that-could-value-the-unit-at-up-to-150-billion-sources-say/articleshow/134497293.cms"
+        },
+        {
+          "title": "Bond market performed well, equities less so: RBI Deputy Governor Poonam Gupta on what lies ahead",
+          "summary": "India's bond market has outperformed many other nations in recent years, while equities lag behind. RBI’s Gupta notes in RBI's bulletin about what lies ahead for the stock market.&nbsp;",
+          "press": "Livemint",
+          "time": "2026-09-26T04:36:24Z",
+          "url": "https://www.livemint.com/money/bond-market-performed-well-equities-less-so-rbi-deputy-governor-poonam-gupta-on-what-lies-ahead-11790392083806.html"
+        },
+        {
+          "title": "Who is Jensen Huang, the AI boss Trump calls at night?",
+          "summary": "The founder of the world's most AI valuable company has the ear of Donald Trump when it comes to the risks and potential of the cutting-edge technology.",
+          "press": "ABC News (AU)",
+          "time": "2026-09-26T04:10:47Z",
+          "url": "https://www.abc.net.au/news/2026-09-26/jensen-huang-ai-boss-trusted-by-trump/107197212"
+        },
+        {
+          "title": "China’s AI Gamble -- and America’s Leverage",
+          "summary": "Photo Credit:AI data center\n \n pixabayBy Mario Alexis PortellaThe U.S. is ahead of China in the AI race, and the Chinese know it. But the technological gap with China has narrowed dramatically.",
+          "press": "Americanthinker.com",
+          "time": "2026-09-26T04:00:00Z",
+          "url": "https://www.americanthinker.com/articles/2026/09/china-s-ai-gamble-and-america-s-leverage/"
+        },
+        {
+          "title": "Intel CEO Lip-Bu Tan Is Impressed By Photonic Quantum Computing – Says He Now Leans on AI Agents to Do His “Homework”",
+          "summary": "Intel CEO Lip-Bu Tan believes that for quantum computing to be viable, companies have to address market areas with actual demand. The executive discussed quantum computing and how he uses artificial intelligence, among other topics, in the QuantumJane podcast…",
+          "press": "Wccftech",
+          "time": "2026-09-26T01:34:30Z",
+          "url": "https://wccftech.com/intel-ceo-lip-bu-tan-is-impressed-by-photonic-quantum-computing-says-he-now-leans-on-ai-agents-to-do-his-homework/"
+        },
+        {
+          "title": "Inside The Texas Factory Racing To Break China’s Grip On EV Magnets",
+          "summary": "MP Materials' rare earth magnet factory is on the cusp of making history. Will it be enough?",
+          "press": "InsideEVs ",
+          "time": "2026-09-25T23:28:02Z",
+          "url": "https://insideevs.com/news/809663/general-motors-mp-materials-rare-earth-magnets-evs/"
+        },
+        {
+          "title": "Manipulation of ferromagnetism with a light-driven nonlinear Edelstein-Zeeman field",
+          "summary": "Ultrafast non-thermal control of magnetism is a major goal of spintronics, however, in centrosymmetric materials, symmetry typically forbids direct control via electric fields. Here, Lv, Meese and coauthors use the non-linear Edelstein effect to create a non-…",
+          "press": "Nature.com",
+          "time": "2026-09-25T23:09:30Z",
+          "url": "https://www.nature.com/articles/s41467-026-77965-4.pdf"
+        }
+      ]
+    },
+    "quantum": {
+      "title": "양자",
+      "source": "gnews",
+      "count": 10,
+      "news": [
+        {
+          "title": "Intel CEO Lip-Bu Tan Is Impressed By Photonic Quantum Computing – Says He Now Leans on AI Agents to Do His “Homework”",
+          "summary": "Intel CEO Lip-Bu Tan believes that for quantum computing to be viable, companies have to address market areas with actual demand. The executive discussed quantum computing and how he uses artificial intelligence, among other topics, in the QuantumJane podcast…",
+          "press": "Wccftech",
+          "time": "2026-09-26T01:34:30Z",
+          "url": "https://wccftech.com/intel-ceo-lip-bu-tan-is-impressed-by-photonic-quantum-computing-says-he-now-leans-on-ai-agents-to-do-his-homework/"
+        },
+        {
+          "title": "ARLnow Daily Debrief for Sep 25, 2026",
+          "summary": "Good Friday evening, Arlington. Let's take a look back at today's stories and a look forward to tomorrow's event calendar.  News recap The following articles were published earlier today -- Sep 25, 2026. 7:30 am: Morning Notes for September 25, 2026 | ️ C…",
+          "press": "ARLnow",
+          "time": "2026-09-26T00:30:05Z",
+          "url": "https://www.arlnow.com/2026/09/25/debrief-9252026/"
+        },
+        {
+          "title": "Exploding variance of means of exponentials: least-squares to the rescue",
+          "summary": "Article URL: https://francisbach.com/spectral_log_density_estimation/\nComments URL: https://news.ycombinator.com/item?id=49850991\nPoints: 3\n# Comments: 0",
+          "press": "Francisbach.com",
+          "time": "2026-09-25T22:48:52Z",
+          "url": "https://francisbach.com/spectral_log_density_estimation/"
+        },
+        {
+          "title": "There's a New Way to Break RSA Encryption",
+          "summary": "\"Signature forgery.\" It's a new way to break RSA keys — and it doesn't require factoring. Ars Technica reports on new research using classical computing to \"reduce the current RSA security level to an unacceptably low threshold\" and lower the required computi…",
+          "press": "Slashdot.org",
+          "time": "2026-09-25T22:04:00Z",
+          "url": "https://it.slashdot.org/story/26/09/24/1652228/theres-a-new-way-to-break-rsa-encryption"
+        },
+        {
+          "title": "Nvidia positions itself as key partner in quantum computing with NVQLink",
+          "summary": "Nvidia's NVQLink could accelerate quantum computing integration, fostering innovation and collaboration across diverse quantum technologies.\nThe post Nvidia positions itself as key partner in quantum computing with NVQLink appeared first on Crypto Briefing.",
+          "press": "Crypto Briefing",
+          "time": "2026-09-25T21:42:51Z",
+          "url": "https://cryptobriefing.com/nvidia-nvqlink-quantum-computing-partner/"
+        },
+        {
+          "title": "From non-sofic to non-hyperlinear groups: the new messiness of discovering and announcing big results",
+          "summary": "The very human story of the discovery of non-sofic, non-MF and non-hyperlinear groups over the past two months.",
+          "press": "Proofsandprompts.com",
+          "time": "2026-09-25T21:33:21Z",
+          "url": "https://proofsandprompts.com/2026/09/25/from-non-sofic-to-non-hyperlinear-groups-the-new-messiness-of-discovering-and-announcing-big-results/"
+        },
+        {
+          "title": "Roadmap platform launched to help enterprises turn quantum computing into business value",
+          "summary": "New platform aims to answer a question troubling boardrooms worldwide: not whether quantum computing will matter, but when organisations should invest and where the greatest commercial opportunities lie.\nThe post Roadmap platform launched to help enterprises …",
+          "press": "Digital Journal",
+          "time": "2026-09-25T21:28:41Z",
+          "url": "https://www.digitaljournal.com/article/roadmap-platform-launched-to-help-enterprises-turn-quantum-computing-into-business-value/"
+        },
+        {
+          "title": "Why this CIO won’t let an AI agent take the blame",
+          "summary": "Brigitte Larivière fixed Bombardier's IT by walking the plant floor, and she's applying the same rule to AI agents.\nThe post Why this CIO won’t let an AI agent take the blame appeared first on Digital Journal.",
+          "press": "Digital Journal",
+          "time": "2026-09-25T20:27:22Z",
+          "url": "https://www.digitaljournal.com/article/why-this-cio-wont-let-an-ai-agent-take-the-blame/"
+        },
+        {
+          "title": "Some HEP-TH News",
+          "summary": "In a previous posting, I’d noted that the number of arXiv hep-th preprints/month was significantly higher recently, clearly due to LLM use, but that I hadn’t heard of much in the way of significant new results coming from this. Around … Continue reading →",
+          "press": "Columbia.edu",
+          "time": "2026-09-25T19:07:28Z",
+          "url": "https://www.math.columbia.edu/~woit/wordpress/?p=15881"
+        },
+        {
+          "title": "The Post-AGI Era",
+          "summary": "AGI-level systems are now attainable while much of the economy being built around them still follows a fundamentally pre-AGI model, creating tools for humans rather than organizations designed around autonomous intelligence itself.",
+          "press": "Avidfayaz.com",
+          "time": "2026-09-25T17:19:50Z",
+          "url": "https://www.avidfayaz.com/writings/post-agi/the-post-agi-era"
+        }
+      ]
+    },
+    "space": {
+      "title": "우주항공",
+      "source": "gnews",
+      "count": 10,
+      "news": [
+        {
+          "title": "How does increasing and decreasing the temperature impact heat transfer?",
+          "summary": "How Increasing and Decreasing the Temperature Impacts Heat Transfer How does increasing and decreasing the temperature impact heat transfer? Increasing the temperature generally increases the rate of heat transfer, while decreasing the temperature generally d…",
+          "press": "Lifesciencesworld.com",
+          "time": "2026-09-26T06:15:48Z",
+          "url": "https://www.lifesciencesworld.com/how-does-increasing-and-decreasing-the-temperature-impact-heat-transfer/"
+        },
+        {
+          "title": "Colin Kaepernick Says He Still Wants to Return to the NFL",
+          "summary": "The former 49ers quarterback joined Jemele Hill at Detroit’s Black Footwear Forum to discuss football, activism and his new memoir, “The Perilous Fight.”",
+          "press": "WWD",
+          "time": "2026-09-26T06:00:00Z",
+          "url": "http://wwd.com/footwear-news/shoe-features/colin-kaepernick-nfl-taking-a-knee-black-footwear-forum-1239222561/"
+        },
+        {
+          "title": "The plunging price of thought",
+          "summary": "Epoch AI measures how fast the cost of a given level of AI performance is falling across five benchmarks covering math, science and games of skill: about 47% per quarter, or 13x per year, since 2023, faster than electricity, compute, batteries or DNA sequenci…",
+          "press": "Epoch.ai",
+          "time": "2026-09-26T05:47:02Z",
+          "url": "https://epoch.ai/publications/the-plunging-price-of-thought"
+        },
+        {
+          "title": "MISSION SUCCESS: Rocket Lab Launches 97th Electron Mission",
+          "summary": "MAHIA, New Zealand, Sept. 25, 2026 (GLOBE NEWSWIRE) — Rocket Lab Corporation (Nasdaq: RKLB), a global leader in launch services and space systems, today launched its latest dedicated mission for Earth-monitoring constellation operator Synspective. The ‘Owlrig…",
+          "press": "Financial Post",
+          "time": "2026-09-26T01:47:51Z",
+          "url": "https://financialpost.com/globe-newswire/mission-success-rocket-lab-launches-97th-electron-mission"
+        },
+        {
+          "title": "Every Anime Coming to Netflix in October 2026",
+          "summary": "Image Courtesy of Netflix\n\nThe Fall 2026 anime season is almost here, and all major platforms are planning to release new shows for fans across the globe. Crunchyroll by far has the largest lineup, just like every other season. The platform always releases al…",
+          "press": "ComicBook.com",
+          "time": "2026-09-26T00:00:00Z",
+          "url": "http://comicbook.com/anime/list/every-anime-coming-to-netflix-in-october-2026/"
+        },
+        {
+          "title": "What A.I.’s Most Powerful Leaders Said at Observer’s A.I. Power Index Party",
+          "summary": "From Bloomberg's ASKB to Candidly's mission to bring expert financial guidance to everyone, Observer's first A.I. Power Index Party celebrated the leaders putting A.I. to work, and what they say comes next.",
+          "press": "Observer",
+          "time": "2026-09-25T23:09:17Z",
+          "url": "https://observer.com/2026/09/what-a-i-s-most-powerful-leaders-said-at-observers-a-i-power-index-party/"
+        },
+        {
+          "title": "Here's exactly what Paramount promised Hollywood to land WBD — and why some are still skeptical",
+          "summary": "Paramount CEO David Ellison's antitrust settlement eased some theatrical concerns, but questions remain about what happens when the five-year agreement ends.",
+          "press": "CNBC",
+          "time": "2026-09-25T22:31:32Z",
+          "url": "https://www.cnbc.com/2026/09/25/paramount-hollywood-promises.html"
+        },
+        {
+          "title": "This Week in Space 229: Is It Starship's Time?",
+          "summary": "This week it's Rod and Tariq working through the most important space headlines. The big story: Starship could launch test flight 14 as early as Monday the 28th. We've seen lots of tests, but this is the first attempt at an orbital flight, the success of whic…",
+          "press": "Twit.tv",
+          "time": "2026-09-25T22:14:30Z",
+          "url": "https://twit.tv/shows/this-week-in-space/episodes/229"
+        },
+        {
+          "title": "Can Cloudflare CEO Matthew Prince save the web from AI?",
+          "summary": "Today, I’m talking with Matthew Prince, who is CEO of Cloudflare. This episode is part of a two-part series on the future of business. Matthew last joined us on the show about two and a half years ago, at what we thought then was a wild pivot point for the in…",
+          "press": "The Verge",
+          "time": "2026-09-25T22:13:20Z",
+          "url": "https://www.theverge.com/podcast/1000344/cloudflare-matthew-prince-google-zero-ai-web-advertising"
+        },
+        {
+          "title": "Philly’s Robot Dogs Are Here. What Could Possibly Go Wrong?",
+          "summary": "In chaotic conflicts like active crime scenes and urban warfare, closed doors can be as dangerous as explosives. The officers or troops who barge in […]",
+          "press": "phillymag.com",
+          "time": "2026-09-25T22:00:06Z",
+          "url": "https://www.phillymag.com/news/2026/09/25/robot-dogs-ghost-asylon/"
+        }
+      ]
+    },
+    "robotics": {
+      "title": "로봇",
+      "source": "gnews",
+      "count": 10,
+      "news": [
+        {
+          "title": "Kraken Robotics Systems Inc (PNG) Receives a Buy from RBC Capital",
+          "summary": "In a report released yesterday, James McGarragle CFA from RBC Capital maintained a Buy rating on Kraken Robotics Systems Inc, with a price targe...",
+          "press": "Markets Insider",
+          "time": "2026-09-26T03:46:27Z",
+          "url": "https://markets.businessinsider.com/news/stocks/kraken-robotics-systems-inc-png-receives-a-buy-from-rbc-capital-1036575930"
+        },
+        {
+          "title": "The Aeropod automates soil aeration without robotics - see it at TechCrunch Disrupt",
+          "summary": "Muju Earth Technologies has developed a deceptively simply pod that can save farmers money while improving crop yields.",
+          "press": "TechCrunch",
+          "time": "2026-09-25T17:30:00Z",
+          "url": "https://techcrunch.com/2026/09/25/the-aeropod-automates-soil-aeration-without-robotics-see-it-at-techcrunch-disrupt/"
+        },
+        {
+          "title": "Mass. lawmakers, robotics executives discuss how to boost investments",
+          "summary": "Tech executives said California, Texas, and even Pittsburgh are becoming more attractive options for developing companies than Massachusetts.",
+          "press": "The Boston Globe",
+          "time": "2026-09-24T21:35:29Z",
+          "url": "https://www.bostonglobe.com/2026/09/24/business/mass-robotics-ai-startups/"
+        },
+        {
+          "title": "Meet Feather, the startup building the 'Android of robotics' for developers",
+          "summary": "Feather is betting on a customizable, $30,000 platform built for software developers.",
+          "press": "TechCrunch",
+          "time": "2026-09-24T18:52:38Z",
+          "url": "https://techcrunch.com/2026/09/24/meet-feather-the-startup-building-the-android-of-robotics-for-developers/"
+        },
+        {
+          "title": "China installs 59% of new factory robots as EU installations fall 11%",
+          "summary": "China installed 59% of the world's new industrial robots in 2025, the International Federation of Robotics said. The EU fell 11%.",
+          "press": "TNW",
+          "time": "2026-09-24T17:30:38Z",
+          "url": "https://thenextweb.com/news/industrial-robots-world-robotics-2026-china-59-eu-falls"
+        },
+        {
+          "title": "Navy launches Robotics and Autonomous Systems Warfighting Development Center",
+          "summary": "RASWDC is in the process of developing a phased implementation plan to tackle issues like command structure, mission relationships and resource requirements.",
+          "press": "Breaking Defense",
+          "time": "2026-09-24T16:53:55Z",
+          "url": "https://breakingdefense.com/2026/09/navy-launches-robotics-and-autonomous-systems-warfighting-development-center/"
+        },
+        {
+          "title": "Kent State to host Aeronautics, Engineering Expo Sept. 26",
+          "summary": "Event gives community up-close look at aviation history, university program Yimo, Kent State University’s robotic dog, demonstrates autonomous robotics technology during the 2025 Aeronautics and Engineering Expo. STOW — Kent State University invites the community to experience aviation history, emer",
+          "press": "akron.com",
+          "time": "2026-09-24T11:00:18Z",
+          "url": "https://www.akron.com/articles/kent-state-to-host-aeronautics-engineering-expo-sept-26/"
+        },
+        {
+          "title": "AI's Next Bottleneck Could Be Here",
+          "summary": "Robotics is emerging as the next major economic bottleneck, with a projected $2T TAM by the 2040s and $7–9T by 2050. Read what investors need to know.",
+          "press": "Seeking Alpha",
+          "time": "2026-09-24T10:16:57Z",
+          "url": "https://seekingalpha.com/article/4949341-ais-next-bottleneck-could-be-here"
+        },
+        {
+          "title": "Chinese humanoid robotics firm expanding globally and readying for IPO",
+          "summary": "The humanoid robotics industry is unlikely to be affected much by existing U.S. chip export restrictions, according to UniX AI, citing its own experience.",
+          "press": "CNBC",
+          "time": "2026-09-24T07:29:15Z",
+          "url": "https://www.cnbc.com/2026/09/24/chinese-humanoid-robotics-firm-expanding-globally-and-readying-for-ipo.html"
+        },
+        {
+          "title": "Travis Kalanick is back: How Uber's ousted founder went from pariah to Silicon Valley hero",
+          "summary": "The Uber cofounder returns with a multibillion robotics and AI venture—and a tech sector more receptive to his hard-charging approach.",
+          "press": "Fortune",
+          "time": "2026-09-24T07:00:00Z",
+          "url": "https://fortune.com/2026/09/24/travis-kalanick-uber-comeback-atoms-ai-robotics-cloud-kitchens-silicon-valley/"
+        }
+      ]
+    },
+    "energy": {
+      "title": "에너지",
+      "source": "gnews",
+      "count": 10,
+      "news": [
+        {
+          "title": "Lavrov, Moroccan Foreign Minister Discussed Russian-Moroccan Relations - Moscow",
+          "summary": "MOSCOW (Sputnik) - Russian Foreign Minister Sergey Lavrov and Moroccan Foreign Minister Nasser Bourita discussed priorities for further strengthening the traditionally friendly Russian-Moroccan relations during a meeting in New York, the Russian Foreign Minis…",
+          "press": "Sputnikglobe.com",
+          "time": "2026-09-26T07:20:25Z",
+          "url": "https://sputnikglobe.com/20260926/lavrov-moroccan-foreign-minister-discussed-russian-moroccan-relations---moscow-1124793410.html"
+        },
+        {
+          "title": "Bangladesh, US sign civil nuclear cooperation deal",
+          "summary": "The MoU recorded the shared position that all civil nuclear cooperation should follow the highest standards of nuclear safety, security, safeguards, and non-proliferation",
+          "press": "The Daily Star",
+          "time": "2026-09-26T06:41:29Z",
+          "url": "https://www.thedailystar.net/business/news/bangladesh-us-sign-civil-nuclear-cooperation-deal-4283266"
+        },
+        {
+          "title": "China has kept its promise to stop funding overseas coal, but loopholes are helping coal expand",
+          "summary": "Chinese President Xi Jinping's 2021 pledge to halt overseas coal financing is being challenged by ongoing energy demands. While China has cancelled many coal projects, private investments continue unabated in countries like Indonesia and Vietnam. Southeast As…",
+          "press": "The Times of India",
+          "time": "2026-09-26T06:21:47Z",
+          "url": "https://economictimes.indiatimes.com/news/international/world-news/chinas-coal-funding-loopholes-the-unseen-threat-to-global-climate-goals/articleshow/134498853.cms"
+        },
+        {
+          "title": "Wright Says U.S. Power Grid Needs More Generation as Electricity Demand Rises",
+          "summary": "Energy Secretary Chris Wright said the U.S. must expand electricity generation and transmission capacity to meet rising demand, according to remarks reported by The Associated Press. Wright pointed to growth from artificial intelligence data centers and elect…",
+          "press": "Naturalnews.com",
+          "time": "2026-09-26T06:00:00Z",
+          "url": "https://www.naturalnews.com/2026-09-26-wright-says-us-power-grid-needs-generation.html"
+        },
+        {
+          "title": "India, France discuss EPR reactor deployment, nuclear supply chain localisation",
+          "summary": "Power Secretary Pankaj Agarwal briefs French delegation on progress in finalising India’s regulatory framework for nuclear power, including the Draft SHANTI",
+          "press": "BusinessLine",
+          "time": "2026-09-26T05:01:35Z",
+          "url": "https://www.thehindubusinessline.com/economy/india-france-discuss-epr-reactor-deployment-nuclear-supply-chain-localisation/article71511653.ece"
+        },
+        {
+          "title": "'Trump Strait': US President shares new map of Hormuz after rejecting Iran's 7-day ceasefire offer",
+          "summary": "Donald Trump has dismissed Iran's offer to restore maritime passage through the Strait of Hormuz within a week. Iranian Foreign Minister Abbas Araghchi linked the reopening of the strait to several conditions, including sanctions relief. Trump previously sugg…",
+          "press": "The Times of India",
+          "time": "2026-09-26T04:10:32Z",
+          "url": "https://economictimes.indiatimes.com/news/international/world-news/trump-strait-us-president-shares-new-map-of-hormuz-after-rejecting-irans-7-day-ceasefire-offer/articleshow/134496963.cms"
+        },
+        {
+          "title": "Economic Pressure Is Not a One-Way Road",
+          "summary": "During talks at the recent meeting of the UN General Assembly Iran has repeated its proposal for reopening the Strait of Hormuz: Abbas Araghchi, the foreign minister, told reporters at a press briefing at the United Nations General Assembly that the proposal …",
+          "press": "Lewrockwell.com",
+          "time": "2026-09-26T04:01:00Z",
+          "url": "https://www.lewrockwell.com/2026/09/no_author/economic-pressure-is-not-a-one-way-road/"
+        },
+        {
+          "title": "Oil prices slide about 2% as US, Iran explore path out of war",
+          "summary": "Oil prices have dropped roughly 2%, influenced by signs of diplomatic advancement between the US and Iran concerning the Strait of Hormuz. As negotiations unfold, the US is contemplating a ban on diesel exports, impacting crude oil futures. Meanwhile, escalat…",
+          "press": "The Times of India",
+          "time": "2026-09-26T03:58:53Z",
+          "url": "https://economictimes.indiatimes.com/markets/commodities/news/oil-prices-slide-about-2-as-us-iran-explore-path-out-of-war/articleshow/134496730.cms"
+        },
+        {
+          "title": "Iran awaits US response on Strait of Hormuz plan after Trump reportedly rejects deal",
+          "summary": "Iran awaited a US response to its proposal to reopen the Strait of Hormuz and halt fighting across the Middle East, after the Wall Street Journal reported President Donald Trump rejected the plan. Tehran said the proposal could reopen the waterway within seve…",
+          "press": "The Times of India",
+          "time": "2026-09-26T03:06:18Z",
+          "url": "https://economictimes.indiatimes.com/news/defence/iran-awaits-us-response-on-strait-of-hormuz-plan-after-trump-reportedly-rejects-deal/articleshow/134496198.cms"
+        },
+        {
+          "title": "Coal Vs Nuclear Power Plants: Which Produces More Energy?",
+          "summary": "When looking at coal plants and nuclear plants in the U.S., you might wonder which produces more energy. It's a little complicated. Here's what we know.",
+          "press": "SlashGear",
+          "time": "2026-09-26T02:52:32Z",
+          "url": "https://www.slashgear.com/2264079/coal-vs-nuclear-power-plant-energy-production/"
+        }
+      ]
+    },
+    "bigtech": {
+      "title": "빅테크",
+      "source": "gnews",
+      "count": 10,
+      "news": [
+        {
+          "title": "Trump-Xi state dinner at White House attended by 21 billionaires with combined wealth almost equal to Canada’s GDP",
+          "summary": "On September 24, US President Donald Trump hosted a high-profile state dinner welcoming Chinese President Xi Jinping. The event saw the presence of over 130 distinguished guests, including key figures from the tech and business sectors of both nations. The di…",
+          "press": "The Times of India",
+          "time": "2026-09-25T17:55:11Z",
+          "url": "https://economictimes.indiatimes.com/news/international/global-trends/trump-xi-state-dinner-at-white-house-attended-by-21-billionaires-with-combined-wealth-equivalent-to-almost-the-gdp-of-canada/articleshow/134490208.cms"
+        },
+        {
+          "title": "Leading Lights of AI Join Trump and Xi at State Dinner -- Anthropic's Dario Amodei Not in the Room",
+          "summary": "President Donald Trump hosted Chinese President Xi Jinping at a White House state dinner Thursday, joined by the Masters of the AI Universe. Anthropic's Dario Amodei was notably missing from the guest list that features Jensen Huang, Sam Altman, and Elon Musk…",
+          "press": "Breitbart News",
+          "time": "2026-09-25T16:39:25Z",
+          "url": "https://www.breitbart.com/tech/2026/09/25/leading-lights-of-ai-join-trump-and-xi-at-state-dinner-anthropics-dario-amodei-not-in-the-room/"
+        },
+        {
+          "title": "Amazon doesn’t want Meta’s AI agent to shop on its site—where does that leave users of personal bots?",
+          "summary": "Meta’s Muse has gained popularity as a personal AI agent—enough for Amazon to bar it in its own business interest. Expect a corporate fight over which agents get access to what—and with luck, a treaty of mutual operability that won’t force us to hire multiple…",
+          "press": "Livemint",
+          "time": "2026-09-25T10:14:56Z",
+          "url": "https://www.livemint.com/opinion/online-views/amazon-doesn-t-want-meta-s-ai-agent-to-shop-on-its-site-where-does-that-leave-users-of-personal-bots-11790330261899.html"
+        },
+        {
+          "title": "Paramount’s David Ellison Attends Trump White House State Dinner for Chinese President; CNN and MS NOW Reporters Barred From Event",
+          "summary": "David Ellison, CEO of Paramount Skydance, dined at the White House Thursday evening at the state dinner held for visiting Chinese President Xi Jinping — but the White House shut out reporters for CNN, the Warner Bros. Discovery-owned news network Ellison is a…",
+          "press": "Variety",
+          "time": "2026-09-25T03:53:16Z",
+          "url": "https://variety.com/2026/film/news/david-ellison-trump-white-house-state-dinner-chinese-president-cnn-1236875329/"
+        },
+        {
+          "title": "US tech titans attend Trump-Xi dinner. Who wasn’t invited?",
+          "summary": "Virtually all of America’s most powerful technology executives joined US President Donald Trump and Chinese leader Xi Jinping for a lavish White House state dinner, as AI emerged as a major theme of the Chinese leader’s visit.",
+          "press": "RT",
+          "time": "2026-09-25T02:46:26Z",
+          "url": "https://www.rt.com/news/646222-trump-xi-dinner-tech-ai-giants/"
+        },
+        {
+          "title": "Trump-Xi dinner: Elon Musk, Jeff Bezos, Sam Altman, Huang, Nadella among star-studded guest list",
+          "summary": "Billionaires and leaders from the technology sector gathered at the White House for a state dinner. This event hosted Chinese President Xi Jinping and his wife, Peng Liyuan, with various US officials. The discussions included trade, artificial intelligence, a…",
+          "press": "The Times of India",
+          "time": "2026-09-25T02:02:27Z",
+          "url": "https://economictimes.indiatimes.com/news/international/global-trends/trump-xi-dinner-elon-musk-jeff-bezos-sam-altman-huang-nadella-among-star-studded-guest-list/articleshow/134473026.cms"
+        },
+        {
+          "title": "Who was invited to China state dinner: White House releases guest list",
+          "summary": "The White House has released the guest list for the dinner hosted Thursday by President Donald Trump and Melania Trump for Chinese President Xi Jinping and his wife, Peng Liyuan",
+          "press": "Abcnews.com",
+          "time": "2026-09-25T01:02:47Z",
+          "url": "https://abcnews.com/US/wireStory/invited-china-state-dinner-white-house-releases-guest-136740703"
+        },
+        {
+          "title": "Xi can’t escape protesters’ cries at deafening dinner demonstration",
+          "summary": "Protesters chanting \"Free Hong Kong\" and demanding freedom for political prisoners were heard over Trump's State Dinner welcoming Xi Jinping.",
+          "press": "Fox News",
+          "time": "2026-09-25T00:27:21Z",
+          "url": "https://www.foxnews.com/politics/xi-escape-protesters-cries-deafening-dinner-demonstration"
+        },
+        {
+          "title": "Here's who is attending the Trump-Xi state dinner",
+          "summary": "U.S. President Donald Trump hosted a dinner Thursday for Chinese President Xi Jinping.",
+          "press": "CNBC",
+          "time": "2026-09-25T00:22:31Z",
+          "url": "https://www.cnbc.com/2026/09/25/heres-who-is-attending-the-trump-xi-state-dinner.html"
+        },
+        {
+          "title": "David Ellison Dines With Trump & Xi Tonight As CEO’s Soon-To-Be Owned CNN Banned From White House, Again",
+          "summary": "Reporters from CNN aren’t allowed in to the White House’s state dinner for China’s president tonight, but the outlet’s soon-to -be owner will be breaking bread with Xi Jinping and Donald Trump, along with a gaggle of tech bosses. Striving to get a settlement …",
+          "press": "Deadline",
+          "time": "2026-09-25T00:17:44Z",
+          "url": "http://deadline.com/2026/09/david-ellison-trump-china-dinner-1237113399/"
+        }
+      ]
+    }
+  }
+}
