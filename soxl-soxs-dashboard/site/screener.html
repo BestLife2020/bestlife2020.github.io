@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나스닥 일일 Top10 스크리너</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{color-scheme:light;--bg:#f6f7f9;--s:#fff;--t:#191919;--t2:#666;--grid:#e6e8eb;--c1:#257de0;--c2:#f47230;--good:#008a17;--bad:#ec4647}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1012;--s:#191919;--t:#efefef;--t2:#9c9c9c;--grid:#2a2c2f;--c1:#338ced;--c2:#e76624;--good:#0aac23;--bad:#eb6263}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 -apple-system,"Pretendard","Noto Sans KR",sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}h1{font-size:21px;margin:6px 0}h2{font-size:17px;margin:26px 0 8px}
+.sub{color:var(--t2);font-size:13px}a{color:var(--c1);text-decoration:none}.banner{background:#fff3cd;color:#664d03;padding:10px 12px;border-radius:8px;margin:10px 0;font-size:13px}
+.card{background:var(--s);border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 1px 2px #0001}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child,td.l,th.l{text-align:left}th{color:var(--t2);font-weight:600}.wrap{overflow-x:auto}
+.pos{color:var(--good)}.neg{color:var(--bad)}.ch{position:relative;height:280px}
+.pick{border-top:1px solid var(--grid);padding:10px 0}.pick:first-child{border-top:0}
+.pick h3{margin:0 0 4px;font-size:15px}.tag{display:inline-block;background:var(--grid);border-radius:10px;padding:1px 8px;margin:2px 4px 2px 0;font-size:12px}
+.news{margin:6px 0 0;padding-left:18px;font-size:13px}.news li{margin:2px 0;white-space:normal}.foot{font-size:12px;color:var(--t2);margin:24px 0}
+</style></head><body><main>
+<a href="index.html">← SOXL/SOXS 대시보드</a>
+<h1>나스닥 일일 Top10 스크리너</h1><div class="sub" id="stamp"></div><div id="banner"></div>
+<div class="card sub" id="rule"></div>
+<h2>오늘의 Top10</h2>
+<div class="card wrap"><table id="tMain"></table></div>
+<div class="card"><h3 style="margin:0 0 6px;font-size:14px;color:var(--t2)">거래대금 증가배수 (20일 평균 대비)</h3><div class="ch"><canvas id="cDV"></canvas></div></div>
+<h2>종목별 참고: 분기 실적 · RSI/볼린저밴드 · 최근 한 달 뉴스</h2>
+<div class="card" id="detail"></div>
+<h2>최근 선정 이력</h2>
+<div class="card wrap"><table id="tHist"></table></div>
+<p class="foot">분기 매출·이익과 뉴스는 참고용이며 선정 조건이 아닙니다. 뉴스는 제목만 표시하고 원문 링크로 연결됩니다. 데이터는 yfinance 기준이라 지연·누락이 있을 수 있습니다. 투자 권유가 아닙니다.</p>
+</main>
+<script src="data/screener.js"></script>
+<script>
+const S=window.SCREENER,css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const f=(v,d=1)=>v==null?'—':(v>=0?'+':'')+v.toFixed(d)+'%',cl=v=>v==null?'':(v>=0?'pos':'neg'),num=v=>v==null?'—':v.toLocaleString(undefined,{maximumFractionDigits:1});
+document.getElementById('stamp').textContent=`기준일 ${S.date} · 갱신 ${S.generated} · 대상 ${S.n_universe}종목 중 거래 조건 통과 ${S.n_pass_price_volume}종목`;
+if(S.mode==='demo')document.getElementById('banner').innerHTML='<div class="banner"><b>DEMO 데이터</b> — 합성 종목입니다. 실제 시장 수치가 아닙니다. GitHub Actions 실행 후 실데이터로 바뀝니다.</div>';
+const c=S.cfg;document.getElementById('rule').innerHTML=`<b>선정 조건</b>: 당일 거래량·거래대금이 직전 ${c.lookback}일 평균의 ${c.vol_ratio}배 이상, 당일 상승 ${c.min_ret}% 이상, 주가 ≥ $${c.min_price}, 평균 거래대금 ≥ $${c.min_avg_dollar_vol/1e6}M. 거래량·거래대금 증가배수·상승률의 백분위 평균 점수로 상위 ${c.top_n}개.`;
+document.getElementById('tMain').innerHTML='<tr><th>종목</th><th>종가</th><th>상승률</th><th>거래량 배수</th><th>거래대금 배수</th><th>거래대금($M)</th><th>RSI</th><th>BB 위치</th><th>점수</th></tr>'+S.picks.map(p=>`<tr><td><b>${p.ticker}</b></td><td>${p.close}</td><td class="pos">${f(p.ret)}</td><td>${p.vol_ratio}x</td><td>${p.dv_ratio}x</td><td>${num(p.dv_m)}</td><td class="${p.rsi>70?'neg':p.rsi<30?'pos':''}">${p.rsi}</td><td>${p.bb_state} (${p.bb_pct}%)</td><td>${p.score}</td></tr>`).join('');
+Chart.defaults.color=css('--t2');Chart.defaults.borderColor=css('--grid');
+new Chart(document.getElementById('cDV'),{type:'bar',data:{labels:S.picks.map(p=>p.ticker),datasets:[{label:'거래대금 배수',data:S.picks.map(p=>p.dv_ratio),backgroundColor:css('--c1'),borderRadius:4},{label:'거래량 배수',data:S.picks.map(p=>p.vol_ratio),backgroundColor:css('--c2'),borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10}}},scales:{x:{grid:{display:false}}}}});
+document.getElementById('detail').innerHTML=S.picks.map(p=>{const q=p.fin;return `<div class="pick"><h3>${p.ticker} <span class="sub">${p.name}</span></h3>
+<span class="tag">RSI ${p.rsi}</span><span class="tag">BB 상단 ${p.bb_up} · 중심 ${p.bb_mid} · 하단 ${p.bb_lo}</span><span class="tag">${p.bb_state}</span>
+${q?`<br><span class="tag">${q.quarter} 분기</span><span class="tag">매출 $${num(q.rev_m)}M <span class="${cl(q.rev_yoy)}">(전년동기 ${f(q.rev_yoy)})</span></span><span class="tag">순이익 $${num(q.ni_m)}M ${q.ni_m!=null&&q.ni_m<0?'<span class="neg">(적자)</span>':`<span class="${cl(q.ni_yoy)}">(전년동기 ${f(q.ni_yoy)})</span>`}</span>`:'<br><span class="tag">분기 실적 정보 없음</span>'}
+<ul class="news">${p.news.length?p.news.map(n=>`<li><a href="${n.url}" target="_blank" rel="noopener">${n.title}</a> <span class="sub">· ${n.src} · ${n.date}</span></li>`).join(''):'<li class="sub">최근 한 달 뉴스 없음</li>'}</ul></div>`}).join('');
+document.getElementById('tHist').innerHTML='<tr><th>날짜</th><th class="l">선정 종목</th></tr>'+S.history.map(h=>`<tr><td>${h.date}</td><td class="l" style="white-space:normal">${h.picks.join(', ')}</td></tr>`).join('');
+</script></body></html>

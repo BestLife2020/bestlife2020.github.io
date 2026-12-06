@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반도체 3배·인버스 매매 시뮬레이션</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{color-scheme:light;--bg:#f6f7f9;--s:#fff;--t:#191919;--t2:#666;--grid:#e6e8eb;
+--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#6a4ce2;--c5:#ec4647;--good:#008a17;--bad:#ec4647}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1012;--s:#191919;--t:#efefef;--t2:#9c9c9c;--grid:#2a2c2f;
+--c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#9887ef;--c5:#eb6263;--good:#0aac23;--bad:#eb6263}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 -apple-system,"Pretendard","Noto Sans KR",sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:21px;margin:6px 0}h2{font-size:17px;margin:28px 0 8px}h3{font-size:14px;margin:0 0 6px;color:var(--t2);font-weight:600}
+.sub{color:var(--t2);font-size:13px}
+.banner{background:#fff3cd;color:#664d03;padding:10px 12px;border-radius:8px;margin:10px 0;font-size:13px}
+.card{background:var(--s);border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 1px 2px #0001}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:var(--s);border-radius:12px;padding:12px}.kpi b{display:block;font-size:22px}.kpi span{font-size:12px;color:var(--t2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.ch{position:relative;height:240px}.ch.tall{height:300px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--t2);font-weight:600}
+.wrap{overflow-x:auto}.pos{color:var(--good)}.neg{color:var(--bad)}
+.tabs button{border:0;background:var(--grid);color:var(--t);padding:6px 12px;border-radius:16px;margin-right:6px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--c1);color:#fff}
+.rule li{margin:2px 0}.foot{font-size:12px;color:var(--t2);margin:24px 0}
+</style>
+</head>
+<body><main>
+<h1>반도체 3배(SOXL) · 인버스(SOXS) 매매 시뮬레이션</h1>
+<div class="sub" id="stamp"></div>
+<div class="sub"><a href="screener.html" style="color:var(--c1)">→ 나스닥 일일 Top10 스크리너</a></div>
+<div id="banner"></div>
+
+<h2>1. 거시경제</h2>
+<div class="kpis" id="kpis"></div>
+<div class="grid2">
+  <div class="card"><h3>금리 (%)</h3><div class="ch"><canvas id="cRate"></canvas></div></div>
+  <div class="card"><h3>물가·고용 (%)</h3><div class="ch"><canvas id="cInfl"></canvas></div></div>
+</div>
+
+<h2>작년 거시경제 검토 → 레짐 판단</h2>
+<div class="card wrap"><table id="tRev"></table><p class="sub" id="revNote"></p></div>
+
+<h2>2. 반도체 지수(SOXX) RSI · 볼린저밴드</h2>
+<div class="sub" id="sigline"></div>
+<div class="card"><h3>종가와 볼린저밴드(20일, ±2σ)</h3><div class="ch tall"><canvas id="cBB"></canvas></div></div>
+<div class="card"><h3>RSI(14)</h3><div class="ch"><canvas id="cRSI"></canvas></div></div>
+
+<h2>3. 매매 규칙</h2>
+<div class="card"><ul class="rule" id="rules"></ul></div>
+
+<h2>4. 과거 2년 백테스트</h2>
+<div class="card"><h3>수익 곡선 (시작=1.0)</h3><div class="ch tall"><canvas id="cBT"></canvas></div></div>
+<div class="card"><h3>거시 레짐 (+1 위험선호 · 0 중립 · −1 위험회피)</h3><div class="ch" style="height:110px"><canvas id="cReg"></canvas></div></div>
+<div class="card wrap"><table id="tStats"></table></div>
+<div class="card wrap"><div class="tabs" id="trTabs"></div><h3 id="tradeTitle" style="margin-top:10px"></h3><table id="tTrades"></table></div>
+
+<h2>5. 향후 2년 시뮬레이션</h2>
+<div class="sub" id="fcNote"></div>
+<div class="card"><div class="tabs" id="tabs"></div><div class="tabs" id="tabs2" style="margin-top:8px"></div><div class="ch tall"><canvas id="cFC"></canvas></div></div>
+<div class="card wrap"><table id="tFC"></table></div>
+
+<p class="foot">교육·연구용 자료이며 투자 권유가 아닙니다. 3배 레버리지·인버스 ETF는 일일 복리 효과로 박스권에서 원금이 빠르게 줄 수 있습니다. 예측 구간은 가정에 따른 시뮬레이션이지 전망이 아닙니다.</p>
+</main>
+<script src="data/results.js"></script>
+<script>
+const R=window.RESULTS,css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C=()=>[css('--c1'),css('--c2'),css('--c3'),css('--c4'),css('--c5')];
+Chart.defaults.color=css('--t2');Chart.defaults.borderColor=css('--grid');Chart.defaults.font.size=11;
+const pct=v=>(v>0?'+':'')+v.toFixed(1)+'%',cl=v=>v>=0?'pos':'neg';
+const thin=(n)=>({ticks:{maxTicksLimit:n||6,maxRotation:0}});
+function line(id,labels,sets,opt={}){return new Chart(document.getElementById(id),{type:'line',data:{labels,datasets:sets.map(s=>({
+  pointRadius:0,borderWidth:2,tension:0,...s}))},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  plugins:{legend:{position:'bottom',labels:{boxWidth:10,usePointStyle:true,filter:i=>!i.text.startsWith('_')}},tooltip:{}},
+  scales:{x:thin(),y:{...opt.y}},...opt.o}});}
+
+// 헤더
+const M=R.meta;document.getElementById('stamp').textContent=`기준일 ${M.last_date} · 갱신 ${M.generated}`;
+if(M.mode==='demo')document.getElementById('banner').innerHTML='<div class="banner"><b>DEMO 데이터</b> — 합성 데이터입니다. 실제 시장 수치가 아닙니다. GitHub Actions(<code>update-data</code>)를 한 번 실행하면 실데이터로 교체됩니다.</div>';
+
+// 거시
+const m=R.macro,[c1,c2,c3,c4,c5]=C();
+document.getElementById('kpis').innerHTML=['dff','d10','spr','cpi','un'].map(k=>`<div class="kpi"><span>${m[k].name}</span><b>${m[k].last.toFixed(2)}</b><span class="${cl(-m[k].chg3m)}">3개월 ${m[k].chg3m>=0?'+':''}${m[k].chg3m}</span></div>`).join('');
+line('cRate',m.dff.dates,[{label:'기준금리',data:m.dff.values,borderColor:c1,stepped:true},{label:'10년물',data:m.d10.values,borderColor:c2},{label:'10Y-2Y',data:m.spr.values,borderColor:c3,borderDash:[5,4]}]);
+line('cInfl',m.cpi.dates,[{label:'CPI 전년비',data:m.cpi.values,borderColor:c2},{label:'근원 PCE',data:m.core.values,borderColor:c4},{label:'실업률',data:m.un.values,borderColor:c1}]);
+
+// RSI / BB
+const I=R.ind;document.getElementById('sigline').textContent=`현재 RSI ${I.rsi_last} · RSI·BB 신호: ${I.signal_plain} · 거시 필터 적용 신호: ${I.signal}`;
+line('cBB',I.dates,[{label:'종가',data:I.close,borderColor:c1},{label:'중심선',data:I.mid,borderColor:c4,borderWidth:1.2},{label:'상단',data:I.up,borderColor:c2,borderWidth:1.2,borderDash:[4,3]},{label:'하단',data:I.lo,borderColor:c3,borderWidth:1.2,borderDash:[4,3]}]);
+line('cRSI',I.dates,[{label:'RSI',data:I.rsi,borderColor:c1},{label:'과매수 70',data:I.dates.map(_=>70),borderColor:c5,borderWidth:1,borderDash:[4,3]},{label:'과매도 30',data:I.dates.map(_=>30),borderColor:c3,borderWidth:1,borderDash:[4,3]}],{y:{min:0,max:100}});
+
+// 규칙
+const p=M.params;document.getElementById('rules').innerHTML=[
+`신호 기준: SOXX(반도체 ETF) 종가의 RSI(${p.rsi_n}) · 볼린저밴드(${p.bb_n}일, ±${p.bb_k}σ)`,
+`<b>SOXL 매수</b>: RSI &lt; ${p.buy_long_rsi} 또는 종가가 하단밴드 아래 (과매도 반등 노림)`,
+`<b>SOXS 매수</b>: RSI &gt; ${p.buy_inv_rsi} 또는 종가가 상단밴드 위 (과열 하락 노림)`,
+`<b>매도(현금)</b>: SOXL은 RSI &gt; ${p.exit_long_rsi}, SOXS는 RSI &lt; ${p.exit_inv_rsi}에서 청산. 반대 신호가 오면 즉시 갈아탐`,
+`<b>거시 필터(RSI·BB+거시)</b>: 금리 3개월 추세, 10Y-2Y 부호, CPI 3개월 추세, 실업률 3개월 변화로 점수(−4~+4)를 내 ≥+2면 위험선호(SOXS 매수 금지·보유 시 청산), ≤−2면 위험회피(SOXL 금지), 그 사이는 중립. 월간 지표는 발표 지연을 반영해 미래 정보를 쓰지 않음.`,
+`체결: 신호 다음 거래일 종가, 편도 비용 ${(p.fee*100).toFixed(2)}%. 한 번에 한 종목만 전액 보유.`].map(x=>`<li>${x}</li>`).join('');
+
+// 거시 검토
+const V=R.review,rn={1:'위험선호',0:'중립','-1':'위험회피'};
+document.getElementById('tRev').innerHTML='<tr><th>지표</th><th>1년 전</th><th>현재</th><th>변화</th></tr>'+V.rows.map(r=>`<tr><td>${r.name}</td><td>${r.then}</td><td>${r.now}</td><td class="${r.chg>=0?'pos':'neg'}">${r.chg>=0?'+':''}${r.chg}</td></tr>`).join('');
+document.getElementById('revNote').innerHTML=`현재 거시 점수 <b>${V.score>=0?'+':''}${V.score}</b> → <b>${rn[V.now]}</b> (금리추세 ${V.comp['금리추세']}, 스프레드 ${V.comp['장단기스프레드']}, 물가추세 ${V.comp['물가추세']}, 실업률 ${V.comp['실업률']}). 작년 한 해 동안 위험선호 ${V.share['위험선호']}% · 중립 ${V.share['중립']}% · 위험회피 ${V.share['위험회피']}%.`;
+
+// 백테스트
+const B=R.backtest,cols={'RSI·BB':c1,'RSI·BB+거시':c4,'SOXL 보유':c2,'SOXS 보유':c5,'SOXX 보유':c3};
+line('cBT',B.dates,Object.entries(B.curves).map(([k,v])=>({label:k,data:v,borderColor:cols[k],borderWidth:k.startsWith('RSI')?2.5:1.5,borderDash:k.includes('보유')?[5,4]:[]})));
+new Chart(document.getElementById('cReg'),{type:'line',data:{labels:B.dates,datasets:[{label:'레짐',data:B.regime,borderColor:c4,stepped:true,pointRadius:0,borderWidth:2,fill:true,backgroundColor:c4+'22'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:thin(),y:{min:-1.2,max:1.2,ticks:{stepSize:1}}}}});
+const f=(v)=>`<td class="${cl(v)}">${v>=0?'+':''}${v.toFixed(1)}%</td>`;
+document.getElementById('tStats').innerHTML='<tr><th>구분</th><th>2년 전체</th><th>2년 전~1년 전</th><th>작년(최근 1년)</th><th>최대낙폭</th><th>샤프</th></tr>'+Object.entries(B.stats).map(([k,s])=>`<tr><td>${k}</td>${f(s.total_return)}${f(s.y_prev)}${f(s.y_last)}<td class="neg">${s.mdd.toFixed(1)}%</td><td>${s.sharpe.toFixed(2)}</td></tr>`).join('');
+function drawTr(k){const t=B.trades[k];document.querySelectorAll('#trTabs button').forEach(b=>b.classList.toggle('on',b.dataset.n===k));
+ document.getElementById('tradeTitle').textContent=`${k} 매매 ${t.length}회 · 승률 ${B.win[k]}% (* 미청산, 평가 기준)`;
+ document.getElementById('tTrades').innerHTML='<tr><th>종목</th><th>매수일</th><th>매수가</th><th>매도일</th><th>매도가</th><th>수익률</th></tr>'+t.map(x=>`<tr><td>${x.inst}</td><td>${x.entry}</td><td>${x.entry_px}</td><td>${x.exit}</td><td>${x.exit_px}</td>${f(x.ret)}</tr>`).join('');}
+document.getElementById('trTabs').innerHTML=Object.keys(B.trades).map(k=>`<button data-n="${k}">${k}</button>`).join('');
+document.querySelectorAll('#trTabs button').forEach(b=>b.onclick=()=>drawTr(b.dataset.n));drawTr('RSI·BB+거시');
+
+// 예측
+const F=R.forecast,a=F.assumptions,names=Object.keys(F.scen),snames=['RSI·BB','RSI·BB+거시'];let fc,cs='기본',ss='RSI·BB+거시';
+document.getElementById('fcNote').textContent=`SOXX 과거 변동성(연 ${a.sigma_ann}%)을 블록 부트스트랩으로 ${a.paths}경로 생성. 시나리오별 SOXX 연 수익률 가정 −20%/+10%/+35%. 거시 필터는 시나리오마다 레짐을 고정(약세=위험회피, 기본=현재 레짐, 강세=위험선호)해 적용 — 즉 "거시를 맞혔다"는 가정이 들어 있어 실제보다 낙관적입니다. 3배 ETF는 일일 ±3배에서 보수 연 0.95% 차감.`;
+function drawFC(){const e=F.scen[cs],s=e.strat[ss];if(fc)fc.destroy();
+ fc=line('cFC',F.dates,[{label:'상위 10%',data:s.p90,borderColor:c3,borderWidth:1.2,borderDash:[4,3]},{label:'중앙값('+ss+')',data:s.p50,borderColor:c1,borderWidth:2.5},{label:'하위 10%',data:s.p10,borderColor:c5,borderWidth:1.2,borderDash:[4,3]},{label:'SOXX 보유(중앙값)',data:e.soxx_p50,borderColor:c4,borderWidth:1.5}]);
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.n===cs));
+ document.querySelectorAll('#tabs2 button').forEach(b=>b.classList.toggle('on',b.dataset.n===ss));}
+document.getElementById('tabs').innerHTML=names.map(n=>`<button data-n="${n}">${n} (${pct(F.scen[n].mu)})</button>`).join('');
+document.getElementById('tabs2').innerHTML=snames.map(n=>`<button data-n="${n}">${n}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cs=b.dataset.n;drawFC()});
+document.querySelectorAll('#tabs2 button').forEach(b=>b.onclick=()=>{ss=b.dataset.n;drawFC()});drawFC();
+document.getElementById('tFC').innerHTML='<tr><th>시나리오</th><th>전략</th><th>1년 후 중앙값</th><th>2년 후 중앙값</th><th>하위10%</th><th>상위10%</th><th>수익 확률</th><th>중앙 최대낙폭</th></tr>'+names.flatMap(n=>snames.map(k=>{const s=F.scen[n].strat[k].stats;return `<tr><td>${n}</td><td>${k}</td>${f(s.y1)}${f(s.median)}${f(s.p10)}${f(s.p90)}<td>${s.win}%</td><td class="neg">${s.mdd_med}%</td></tr>`})).join('')+names.map(n=>`<tr><td>${n}</td><td>SOXX 보유</td><td>—</td>${f(F.scen[n].soxx_med)}<td></td><td></td><td></td><td></td></tr>`).join('');
+</script>
+</body></html>
