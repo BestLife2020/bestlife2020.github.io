@@ -21,4 +21,5 @@
 
 ## 개발 목록 구성 (2026-12-27)
 `index.html`(목록) · `soxl.html`(기존 첫 화면) · `screener.html` · `predict.html` · `streak3.html`
+첫 페이지는 3일 하락 매수·상승 매도 (나스닥 시총 10, 평일 22:00 KST)
 3일 매매 봇은 `bot/` (PC에서 실행, `.env` 는 커밋 금지)

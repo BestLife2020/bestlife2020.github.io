@@ -1,22 +1,18 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3일 연속 매매</title><style>:root{color-scheme:light dark}body{font:15px/1.6 -apple-system,"Noto Sans KR",sans-serif;max-width:900px;margin:auto;padding:16px}a{color:#257de0}.w{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}td,th{border-bottom:1px solid #8884;padding:7px;text-align:left}.c{display:block;border:1px solid #8885;border-radius:12px;padding:14px;margin:10px 0;text-decoration:none;color:inherit}.c b{color:#257de0}small{color:#888}</style></head><body>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3일 연속 매매</title><style>:root{color-scheme:light dark}body{font:15px/1.6 -apple-system,"Noto Sans KR",sans-serif;max-width:900px;margin:auto;padding:16px}a{color:#257de0}.w{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}td,th{border-bottom:1px solid #8884;padding:7px;text-align:left}.c{display:block;border:1px solid #8885;border-radius:12px;padding:14px;margin:10px 0;text-decoration:none;color:inherit}.c b{color:#257de0}small{color:#888}td.b{color:#257de0;font-weight:700}td.s{color:#ec4647;font-weight:700}.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.box{border:2px solid;border-radius:12px;padding:12px}.box b{display:block;font-size:22px}.buy{border-color:#257de0}.sell{border-color:#ec4647}</style></head><body>
 <a href="index.html">← 개발 목록</a>
-<h1>3일 연속 매매</h1>
-<ul><li>종가 3일 연속 상승 → 1주 매도 신호</li><li>종가 3일 연속 하락 → 1주 매수 신호</li><li>대상: 나스닥 시총 상위 20 · 평일 22:00</li></ul>
+<h1><span style="color:#257de0">3일 하락 매수</span> · <span style="color:#ec4647">3일 상승 매도</span></h1>
+<div class="sum" id="sum"></div>
+<ul><li>종가 3일 연속 상승 → 1주 매도 신호</li><li>종가 3일 연속 하락 → 1주 매수 신호</li><li>대상: 나스닥 시총 상위 10 · 평일 22:00 · 1주씩, 종목당 최대 10주</li></ul>
 <h2>모니터링 <small id="u"></small></h2>
 <div class="w"><table id="t"><tr><td>아직 실행 전입니다. Actions에서 streak3-page를 실행하세요.</td></tr></table></div>
 <p><small>이 표는 yfinance 종가 기준이며 주문과 무관합니다. 계좌·주문 내역은 공개하지 않고 PC의 엑셀과 카카오톡으로만 확인합니다.</small></p>
 <h2>PC 봇 설치 (Windows)</h2>
-<ol><li><code>bot</code> 폴더를 PC에 받고 <code>pip install -r requirements.txt</code></li>
+<ol><li><code>bot</code> 폴더를 PC에 받고 <code>pip install -r requirements.txt</code> (<code>top10.py</code> 도 같은 폴더에)</li>
 <li>토스증권 PC 웹 › 설정 › Open API: 키 발급, PC 공인 IP 등록</li>
 <li>카카오 디벨로퍼스: 앱 생성, 카카오 로그인 활성화, Redirect URI <code>https://localhost</code>, 동의항목 <code>talk_message</code>, 웹 도메인 <code>https://bestlife2020.github.io</code> 등록</li>
 <li><code>.env.example</code> → <code>.env</code> 작성 후 <code>python kakao_auth.py</code></li>
 <li><code>python streak3_bot.py</code> 로 시험, <code>register_task.bat</code> 로 22:00 예약</li>
 <li>주문하려면 <code>BUY_ENABLED</code>, <code>SELL_ENABLED</code> 를 true 로 변경</li></ol>
-<p>파일: <a href="bot/streak3_bot.py" download>streak3_bot.py</a> · <a href="bot/kakao_auth.py" download>kakao_auth.py</a> · <a href="bot/requirements.txt" download>requirements.txt</a></p>
-<script src="data/streak3.js"></script>
-<script>
-const D=window.STREAK3;
-if(D){document.getElementById('u').textContent=D.updated+' 갱신';
-document.getElementById('t').innerHTML='<tr><th>종목</th><th>기준일</th><th>최근 4일 종가</th><th>신호</th></tr>'+D.rows.map(r=>`<tr><td>${r.s}</td><td>${r.date}</td><td>${r.closes.join(' → ')||'-'}</td><td><b>${r.signal}</b></td></tr>`).join('');}
-</script></body></html>
+<p>파일: <a href="bot/streak3_bot.py" download>streak3_bot.py</a> · <a href="bot/top10.py" download>top10.py</a> · <a href="bot/kakao_auth.py" download>kakao_auth.py</a> · <a href="bot/.env.example" download="env.example">env.example</a> · <a href="bot/requirements.txt" download>requirements.txt</a></p>
+<script src="data/streak3.js"></script><script src="streak3.js"></script></body></html>

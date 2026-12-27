@@ -4,10 +4,10 @@ import os, sys, json, datetime as dt, urllib.request, urllib.parse, urllib.error
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from openpyxl import Workbook, load_workbook
+from top10 import top10
 
 TOSS = "https://openapi.tossinvest.com"
 KST, NY = ZoneInfo("Asia/Seoul"), ZoneInfo("America/New_York")
-TOP20 = "AAPL,GOOGL,MSFT,NVDA,AMZN,SPCX,ANT,AVGO,META,TSLA,WMT,MU,AMD,CSCO,ASML,PLTR,COST,PANW,INTC,NFLX"
 
 def load_env():
     path = Path(os.environ.get("ENV_FILE") or Path(__file__).with_name(".env")).expanduser()
@@ -77,7 +77,7 @@ def signal(c, days):
 def run(home):
     E = os.environ
     on = {s: E.get(f"{s}_ENABLED", "false").lower() == "true" for s in ("BUY", "SELL")}
-    symbols = [s.strip().upper() for s in (E.get("SYMBOLS") or TOP20).split(",") if s.strip()]
+    symbols = [s.strip().upper() for s in E.get("SYMBOLS", "").split(",") if s.strip()] or top10()[0]
     days, max_qty = int(E.get("DAYS", 3)), float(E.get("MAX_QTY", 10))
     max_buys, pct = int(E.get("MAX_BUYS_PER_RUN", 3)), float(E.get("LIMIT_PCT", 1.0))
     token = toss("POST", "/oauth2/token", form={"grant_type": "client_credentials",
@@ -90,11 +90,13 @@ def run(home):
     held = {i["symbol"]: float(i["quantity"]) for i in toss("GET", "/api/v1/holdings", token, acct)["result"]["items"]}
     sf = home / "streak3_state.json"
     state = json.loads(sf.read_text()) if sf.exists() else {}
+    bought = state.setdefault("_bought", {})  # 봇이 산 수량. 10위 밖으로 밀려도 매도 신호는 계속 확인
+    extras = [s for s, n in bought.items() if n > 0 and held.get(s, 0) >= 1 and s not in symbols]
     now = dt.datetime.now(KST); stamp = now.strftime("%Y-%m-%d %H:%M")
     et = now.astimezone(NY)
     last_ok = (et.date() if et.hour >= 17 else et.date() - dt.timedelta(days=1)).isoformat()
     rows, lines, buys = [], [], 0
-    for s in symbols:
+    for s in symbols + extras:
         day, shown, side, action, price, oid = "-", "", None, "대기", "", ""
         try:
             cs = toss("GET", "/api/v1/candles", token, params={"symbol": s, "interval": "1d", "count": days+5})["result"]["candles"]
@@ -104,7 +106,8 @@ def run(home):
             shown = " > ".join(f"{x:g}" for x in closes[-(days+1):])
             side = signal(closes, days)
             if side:
-                if not on[side]: action = "신호만(주문 꺼짐)"
+                if side == "BUY" and s in extras: action = "10위 밖: 매도만 확인"
+                elif not on[side]: action = "신호만(주문 꺼짐)"
                 elif state.get(s) == day: action = "이미 주문한 신호"
                 elif side == "BUY" and held.get(s, 0) + 1 > max_qty: action = "최대 보유 도달"
                 elif side == "BUY" and buys >= max_buys: action = "1회 매수 한도 초과"
@@ -116,7 +119,8 @@ def run(home):
                         "orderType": "LIMIT", "timeInForce": "DAY", "quantity": "1", "price": price,
                         "clientOrderId": f"s3-{day}-{s}-{side}"})
                     oid = str((res.get("result") or {}).get("orderId", "")); action = "주문 접수"
-                    state[s] = day; sf.write_text(json.dumps(state)); buys += side == "BUY"
+                    state[s] = day; buys += side == "BUY"
+                    bought[s] = max(0, bought.get(s, 0) + (1 if side == "BUY" else -1)); sf.write_text(json.dumps(state))
         except Exception as ex:
             action = f"오류: {ex}"[:200]
         label = {"BUY": "매수", "SELL": "매도"}.get(side, "-")
@@ -125,7 +129,7 @@ def run(home):
         if side or action.startswith("오류"): lines.append(f"{s} {label} {action[:60]}")
     save_excel(home, rows)
     mode = f"매수 {'ON' if on['BUY'] else 'OFF'} / 매도 {'ON' if on['SELL'] else 'OFF'}"
-    kakao_send(home, f"[3일매매] {stamp}\n{mode}\n점검 {len(symbols)}종목\n" + ("\n".join(lines) or "신호 없음"))
+    kakao_send(home, f"[3일매매] {stamp}\n{mode}\n점검 {len(symbols) + len(extras)}종목\n" + ("\n".join(lines) or "신호 없음"))
 
 def main():
     home = load_env()

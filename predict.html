@@ -11,4 +11,4 @@
 <tr><td>NVDA</td><td>Nvidia</td><td>0.05</td></tr>
 <tr><td>AMZN</td><td>Amazon</td><td>0.05</td></tr>
 <tr><td>TSLA</td><td>Tesla</td><td>-0.10</td></tr>
-</table></div><ul><li><a href="data/nasdaq10_news.xlsx">뉴스 점수 엑셀</a></li><li><a href="data/nasdaq10_forecast.xlsx">주가 예측 엑셀</a> (Actions의 streak3-page 첫 실행 후 생성)</li><li><a href="scripts/nasdaq_predict.py" download>파이썬 코드</a></li></ul><p><small>학습용 통계 모형이며 투자 권유가 아닙니다.</small></p></body></html>
+</table></div><ul><li><a href="data/nasdaq10_news.xlsx">뉴스 점수 엑셀</a></li><li id="fc">주가 예측 엑셀: Actions의 streak3-page 실행 후 GitHub 홈페이지에서 링크가 나타납니다.</li><li><a href="scripts/nasdaq_predict.py" download>파이썬 코드</a></li></ul><p><small>학습용 통계 모형이며 투자 권유가 아닙니다.</small></p><script>fetch('data/nasdaq10_forecast.xlsx',{method:'HEAD'}).then(r=>{if(r.ok)document.getElementById('fc').innerHTML='<a href="data/nasdaq10_forecast.xlsx">주가 예측 엑셀</a>'}).catch(()=>{});</script></body></html>
