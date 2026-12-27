@@ -1,0 +1,6 @@
+.env
+*.env
+bot/*.xlsx
+bot/*.json
+bot/*.log
+__pycache__/

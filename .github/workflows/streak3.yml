@@ -1,0 +1,33 @@
+name: streak3-page
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 13 * * 1-5"   # 평일 22:00 KST
+permissions:
+  contents: write
+concurrency:
+  group: streak3-page
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas numpy openpyxl tzdata
+      - run: python scripts/streak3_page.py
+      - name: 예측 엑셀
+        continue-on-error: true
+        run: |
+          python scripts/nasdaq_predict.py
+          mv nasdaq10_forecast_*.xlsx data/nasdaq10_forecast.xlsx
+      - name: 커밋 & 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: streak3 update"
+          git pull --rebase origin main
+          git push
